@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Channel Flow (Manning) | খোলা নালার প্রবাহ</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>Open Channel Flow <small>খোলা নালার প্রবাহ</small></h1>
+<p>Manning's equation for rectangular, trapezoidal and circular (partly full) sections: discharge, normal depth, critical depth, velocity, Froude number. SI units. Educational tool.</p></header>
+<main>
+<section class="card"><h2>Section</h2>
+<div class="row"><label>Shape<select id="shape"><option value="trap">Rectangular / trapezoidal</option><option value="circ">Circular pipe</option></select></label>
+<label class="g-trap">Bottom width b (m)<input id="b" type="number" step="any" value="3"></label>
+<label class="g-trap">Side slope z (H:1V; 0 = rectangular)<input id="z" type="number" step="any" value="0"></label>
+<label class="g-circ" hidden>Diameter D (m)<input id="D" type="number" step="any" value="1.2"></label></div>
+<div class="row"><label>Manning n<input id="n" type="number" step="any" value="0.015"></label><label>Bed slope S (m/m)<input id="S" type="number" step="any" value="0.001"></label></div>
+<p class="hint">Typical n (check a hydraulics reference for your lining): smooth concrete ≈ 0.012–0.015, earth channel ≈ 0.02–0.03. Values are guidance only.</p>
+<h2>Find</h2>
+<div class="row"><label>Discharge Q (m³/s)<input id="Q" type="number" step="any" value="4.5"></label><button id="bQ" class="primary" type="button">Normal &amp; critical depth from Q</button></div>
+<div class="row"><label>Flow depth y (m)<input id="y" type="number" step="any" value="1"></label><button id="bY" class="primary" type="button">Discharge from depth</button></div>
+<p id="err" class="err" role="alert"></p></section>
+<section class="card"><h2>Results / ফলাফল</h2><div id="res"><p class="hint">Press a button.</p></div></section>
+</main><footer>MIT · Heijahid · Uniform flow only. No backwater, freeboard or erosion checks.</footer>
+<script src="channel.js"></script><script src="app.js"></script></body></html>
